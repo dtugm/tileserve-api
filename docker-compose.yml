@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  tileserver-api:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data/mbtiles:/app/data/mbtiles
+    environment:
+      - PORT=3000
+      - TILES_DIR=/app/data/mbtiles
+      - MAX_FILE_SIZE=500
+      - NODE_ENV=production
+    restart: unless-stopped
